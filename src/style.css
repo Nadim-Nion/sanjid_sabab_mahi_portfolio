@@ -120,7 +120,10 @@ nav a:hover {
   display: grid;
   grid-template-columns: 51% 49%;
   align-items: center;
-  padding: clamp(3rem, 5vw, 5rem) 0;
+  padding-block: clamp(2rem, 3vw, 3.5rem);
+  min-height: auto;
+  height: auto;
+  margin-block: 0;
 }
 .label,
 time {
@@ -478,5 +481,256 @@ dialog.resume-modal::backdrop {
   .resume-modal .compact {
     font-size: 0.75rem;
     padding: 0.7rem 0.9rem;
+  }
+}
+
+/* ========================================
+   Hero Profile Portrait
+======================================== */
+
+.hero-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+}
+
+/* Profile Frame */
+
+.portrait-frame {
+  position: relative;
+  z-index: 2;
+  width: 76%;
+  aspect-ratio: 1;
+  padding: 0.45rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 20px 60px rgb(20 34 58 / 12%);
+}
+
+/* Profile Image */
+
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 50%;
+  transition: transform 0.5s ease;
+}
+
+/* Hover Animation */
+
+@media (hover: hover) {
+  .portrait-frame:hover .portrait-image {
+    transform: scale(1.04);
+  }
+}
+
+/* Outer Animated Orbit */
+
+.portrait-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1.5px dashed var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Inner Ring */
+
+.portrait-ring {
+  position: absolute;
+  inset: 6%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Decorative Dots */
+
+.orbit-dot {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.orbit-dot-primary {
+  top: 14.645%;
+  right: 14.645%;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--orange);
+  transform: translate(50%, -50%);
+  box-shadow: 0 0 0 7px var(--bg);
+}
+
+.orbit-dot-secondary {
+  bottom: 14.645%;
+  left: 14.645%;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: var(--ink);
+  transform: translate(-50%, 50%);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+/* Dark Mode */
+
+.dark .portrait-frame {
+  box-shadow: 0 20px 60px rgb(0 0 0 / 35%);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .hero-portrait {
+    width: min(92%, 24rem);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+  .hero-portrait {
+    width: min(80%, 21rem);
+    margin-block: 2.5rem 1.5rem;
+  }
+}
+
+/* Extra Small Devices */
+
+@media (max-width: 480px) {
+  .hero-portrait {
+    width: min(85%, 18rem);
+  }
+
+  .orbit-dot-primary {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .orbit-dot-secondary {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-image {
+    transition: none;
+  }
+
+  .portrait-frame:hover .portrait-image {
+    transform: none;
+  }
+}
+
+.hero-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.portrait-frame {
+  position: relative;
+  width: clamp(260px, 24vw, 380px);
+  max-width: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  background: var(--bg);
+  box-shadow: 0 20px 50px rgb(20 34 58 / 10%);
+}
+
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 211 / 269;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 1.25rem;
+}
+
+.dark .portrait-frame {
+  background: var(--soft);
+  border-color: rgb(255 255 255 / 12%);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 25%);
+}
+
+@media (max-width: 1024px) {
+  .portrait-frame {
+    width: min(90%, 300px);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-portrait {
+    margin-block: 2rem;
+  }
+
+  .portrait-frame {
+    width: min(75%, 280px);
+    padding: 0.5rem;
+    border-radius: 1.5rem;
+  }
+
+  .portrait-image {
+    border-radius: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .portrait-frame {
+    width: min(80%, 240px);
+  }
+}
+
+#Home {
+  margin-top: 0;
+  padding-top: 0;
+  min-height: auto;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero {
+    padding-block: 2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 2rem;
+  }
+
+  .hero-portrait {
+    margin: 0;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+  .hero {
+    gap: 1.5rem;
+    padding-block: 1.5rem;
   }
 }
