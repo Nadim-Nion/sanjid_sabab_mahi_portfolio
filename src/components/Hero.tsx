@@ -1,13 +1,15 @@
-import { Orbit } from "./Orbit";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Orbit as Ring,
   CodeXml,
+  Orbit as Ring,
   UsersRound,
 } from "lucide-react";
-import { resume } from "../data";
-export const Hero = () => (
+import { THeroProps } from "../types";
+import { Orbit } from "./Orbit";
+// import { resume } from "../data";
+
+export const Hero = ({ onOpenResume }: THeroProps) => (
   <section id="Home">
     <div className="wrap hero">
       <div>
@@ -29,14 +31,22 @@ export const Hero = () => (
           <a className="btn" href="#Honors">
             Explore honors <ArrowDownRight size={19} />
           </a>
-          <a
+          {/* <a
             className="btn outlineBtn"
             href={resume}
             target="_blank"
             rel="noopener"
           >
             View résumé <ArrowUpRight size={18} />
-          </a>
+          </a> */}
+          <button
+            type="button"
+            className="btn outlineBtn"
+            onClick={onOpenResume}
+          >
+            View résumé
+            <ArrowUpRight size={18} />
+          </button>
         </div>
       </div>
       <Orbit />

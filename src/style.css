@@ -418,3 +418,65 @@ dialog::backdrop {
     transition: none !important;
   }
 }
+
+/* ========================================
+   Resume PDF Viewer
+======================================== */
+
+dialog.resume-modal {
+  position: fixed;
+  inset: 0;
+  width: min(95%, 60rem);
+  max-width: 95vw;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 25px 80px rgb(0 0 0 / 30%);
+}
+
+dialog.resume-modal::backdrop {
+  background: rgb(5 9 20 / 75%);
+  backdrop-filter: blur(6px);
+}
+
+.resume-modal .react-pdf__Document {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.resume-modal .react-pdf__Page {
+  background: white;
+}
+
+.resume-modal .react-pdf__Page canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+.resume-modal button:disabled {
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  dialog.resume-modal {
+    width: 97vw;
+    max-width: 97vw;
+    border-radius: 0.75rem;
+  }
+
+  .resume-modal h3 {
+    font-size: 1rem;
+  }
+
+  .resume-modal .compact {
+    font-size: 0.75rem;
+    padding: 0.7rem 0.9rem;
+  }
+}

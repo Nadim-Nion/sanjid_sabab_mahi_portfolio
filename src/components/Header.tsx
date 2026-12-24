@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
-import { Moon, Sun, Menu, X, Download } from "lucide-react";
-import { menu, resume } from "../data";
-export const Header = () => {
+import { FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { menu } from "../data";
+import { THeaderProps } from "../types";
+
+export const Header = ({ onOpenResume }: THeaderProps) => {
   const [open, set] = useState(false),
     [active, mark] = useState("Home"),
     [dark, toggle] = useState(
@@ -63,13 +65,24 @@ export const Header = () => {
           >
             {dark ? <Sun /> : <Moon />}
           </button>
-          <a
+          {/* <a
             href={resume}
             download="Sanjid_Sabab_Mahi_Resume.pdf"
             className="btn compact"
           >
             Résumé <Download size={16} />
-          </a>
+          </a> */}
+          <button
+            type="button"
+            className="btn compact"
+            onClick={() => {
+              set(false);
+              onOpenResume();
+            }}
+          >
+            Résumé
+            <FileText size={16} />
+          </button>
           <button
             className="lg:hidden"
             aria-label="Menu"
