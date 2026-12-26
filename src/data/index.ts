@@ -5,6 +5,7 @@ import astroFile from "../assets/astronomy.pdf";
 import bee from "../assets/bee.jpg";
 import beeFile from "../assets/bee.pdf";
 import olympiad from "../assets/olympiad.webp";
+import spaceOlympiad from "../assets/olympiad-2.jpeg";
 export { default as resume } from "../assets/Sanjid_Sabab_Mahi_Resume.pdf";
 export const menu = [
   "Home",
@@ -50,6 +51,15 @@ export const records = [
     image: bee,
     file: beeFile,
   },
+  {
+  title: "Space Olympiad",
+  award: "Champion",
+  date: "Oct 2025",
+  description:
+    "This certificate names Sajid Sabab Mahi as champion of the Solar Commanders category at Cosmic Mohol’s first International Cosmic Carnival, held October 16–17, 2025.",
+  image: spaceOlympiad,
+  file: spaceOlympiad,
+},
 ];
 export type RecordItem = (typeof records)[number];
 export const schools = [
