@@ -78,3 +78,28 @@ export const schools = [
     "Physics, Chemistry, Higher Mathematics, Biology and ICT",
   ],
 ];
+
+export const organization = {
+website: "https://sanjid-sabab-mahi-portfolio-f91065.netlify.app/"
+}
+
+export const organizationData = {
+  name: "One Day One Hope",
+  role: "Community Organizer",
+  website: "YOUR_NGO_WEBSITE_URL",
+
+  description: [
+    "Through One Day One Hope, I organize community initiatives supporting street children’s education, charity distribution, stray dog vaccination, and environmental restoration in Cox’s Bazar.",
+
+    "I also mentor high school students on the importance of volunteering, encouraging them to take an active role in addressing social and environmental challenges.",
+  ],
+
+  skills: [
+    "Community Leadership",
+    "Social Responsibility",
+    "Youth Mentorship",
+    "Environmental Awareness",
+    "Volunteer Coordination",
+    "Event Management",
+  ],
+};
