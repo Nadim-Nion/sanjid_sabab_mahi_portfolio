@@ -1,11 +1,11 @@
-import cs from "../assets/computing.jpg";
-import csFile from "../assets/computing.pdf";
 import astro from "../assets/astronomy.jpg";
 import astroFile from "../assets/astronomy.pdf";
 import bee from "../assets/bee.jpg";
 import beeFile from "../assets/bee.pdf";
-import olympiad from "../assets/olympiad.webp";
+import cs from "../assets/computing.jpg";
+import csFile from "../assets/computing.pdf";
 import spaceOlympiad from "../assets/olympiad-2.jpeg";
+import olympiad from "../assets/olympiad.webp";
 export { default as resume } from "../assets/Sanjid_Sabab_Mahi_Resume.pdf";
 export const menu = [
   "Home",
@@ -52,14 +52,14 @@ export const records = [
     file: beeFile,
   },
   {
-  title: "Space Olympiad",
-  award: "Champion",
-  date: "Oct 2025",
-  description:
-    "This certificate names Sajid Sabab Mahi as champion of the Solar Commanders category at Cosmic Mohol’s first International Cosmic Carnival, held October 16–17, 2025.",
-  image: spaceOlympiad,
-  file: spaceOlympiad,
-},
+    title: "Space Olympiad",
+    award: "Champion",
+    date: "Oct 2025",
+    description:
+      "This certificate names Sajid Sabab Mahi as champion of the Solar Commanders category at Cosmic Mohol’s first International Cosmic Carnival, held October 16–17, 2025.",
+    image: spaceOlympiad,
+    file: spaceOlympiad,
+  },
 ];
 export type RecordItem = (typeof records)[number];
 export const schools = [
@@ -80,8 +80,8 @@ export const schools = [
 ];
 
 export const organization = {
-website: "https://sanjid-sabab-mahi-portfolio-f91065.netlify.app/"
-}
+  website: "https://one-day-one-hope-370592.netlify.app/",
+};
 
 export const organizationData = {
   name: "One Day One Hope",
