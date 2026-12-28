@@ -734,3 +734,124 @@ dialog.resume-modal::backdrop {
     padding-block: 1.5rem;
   }
 }
+
+
+/* ========================================
+   NGO Navigation Link
+======================================== */
+
+header nav {
+  align-items: center;
+}
+
+header nav .ngo-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+
+  padding: 0;
+  margin-left: 0.75rem;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  color: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+
+  transition: color 250ms ease;
+}
+
+/* Vertical separator */
+
+header nav .ngo-link::before {
+  content: "";
+
+  position: absolute;
+  left: -1.5rem;
+  top: 50%;
+
+  width: 1px;
+  height: 20px;
+
+  background: currentColor;
+  opacity: 0.22;
+
+  transform: translateY(-50%);
+}
+
+/* Remove default navigation underline */
+
+header nav .ngo-link::after {
+  display: none;
+}
+
+/* External link icon */
+
+header nav .ngo-link svg {
+  flex-shrink: 0;
+
+  color: var(--accent, #e9542b);
+
+  transition: transform 250ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover */
+
+@media (hover: hover) {
+  header nav .ngo-link:hover {
+    color: var(--accent, #e9542b);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  header nav .ngo-link:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Keyboard Accessibility */
+
+header nav .ngo-link:focus-visible {
+  outline: 2px solid var(--accent, #e9542b);
+  outline-offset: 6px;
+  border-radius: 3px;
+}
+
+/* Mobile & Tablet */
+
+@media (max-width: 1023px) {
+  header nav .ngo-link {
+    justify-content: flex-start;
+
+    width: 100%;
+    margin-left: 0;
+    padding-block: 0.85rem;
+  }
+
+  header nav .ngo-link::before {
+    display: none;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  header nav .ngo-link,
+  header nav .ngo-link svg {
+    transition: none;
+  }
+
+  header nav .ngo-link:hover svg {
+    transform: none;
+  }
+}

@@ -14,6 +14,12 @@ export const menu = [
   "Leadership",
   "Certificates",
 ];
+
+export const ngoWebsite = {
+  name: "One Day One Hope",
+  url: "https://one-day-one-hope-370592.netlify.app/",
+};
+
 export const records = [
   {
     title: "International Computer Science Competition",

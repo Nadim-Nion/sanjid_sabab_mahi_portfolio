@@ -1,93 +1,145 @@
-import { FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, FileText, Menu, Moon, Sun, X } from "lucide-react";
+
 import { useEffect, useState } from "react";
-import { menu } from "../data";
-import { THeaderProps } from "../types";
+import { menu, ngoWebsite } from "../data";
+import type { THeaderProps } from "../types";
 
 export const Header = ({ onOpenResume }: THeaderProps) => {
-  const [open, set] = useState(false),
-    [active, mark] = useState("Home"),
-    [dark, toggle] = useState(
-      document.documentElement.classList.contains("dark"),
-    );
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("Home");
+
+  const [dark, setDark] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
+
   useEffect(() => {
-    const scroll = () =>
-      mark(
-        [...menu]
-          .reverse()
-          .find(
-            (n) =>
-              document.getElementById(n)!.getBoundingClientRect().top <
-              innerHeight * 0.37,
-          ) || "Home",
-      );
-    scroll();
-    window.addEventListener("scroll", scroll);
-    return () => window.removeEventListener("scroll", scroll);
+    const sections = [...menu].reverse();
+
+    const handleScroll = () => {
+      const currentSection = sections.find((name) => {
+        const section = document.getElementById(name);
+
+        return (
+          section &&
+          section.getBoundingClientRect().top < window.innerHeight * 0.37
+        );
+      });
+
+      setActive(currentSection ?? "Home");
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
+
+  const handleThemeToggle = () => {
+    const nextTheme = !dark;
+
+    setDark(nextTheme);
+
+    document.documentElement.classList.toggle("dark", nextTheme);
+
+    try {
+      localStorage.setItem("theme", nextTheme ? "dark" : "light");
+    } catch {
+      // Storage may be unavailable.
+    }
+  };
+
+  const closeMenu = () => setOpen(false);
+
   return (
     <header
-      onKeyDown={(e) => {
-        if (e.key === "Escape") set(false);
+      onKeyDown={(event) => {
+        if (event.key === "Escape") closeMenu();
       }}
     >
       <div className="wrap flex items-center justify-between">
+        {/* Brand */}
         <a
           href="#Home"
           className="brand flex items-center gap-2"
-          onClick={() => set(false)}
+          onClick={closeMenu}
         >
-          <img src={import.meta.env.BASE_URL + "logo.svg"} width="40" alt="" />
+          <img
+            src={import.meta.env.BASE_URL + "logo.svg"}
+            width="40"
+            height="40"
+            alt=""
+          />
           S. Mahi
         </a>
-        <nav className={open ? "open" : ""}>
-          {menu.map((n) => (
+
+        {/* Navigation */}
+        <nav
+          id="main-navigation"
+          className={open ? "open" : ""}
+          aria-label="Main navigation"
+        >
+          {menu.map((name) => (
             <a
-              key={n}
-              aria-current={active === n ? "location" : undefined}
-              href={"#" + n}
-              onClick={() => set(false)}
+              key={name}
+              href={`#${name}`}
+              aria-current={active === name ? "location" : undefined}
+              onClick={closeMenu}
             >
-              {n}
+              {name}
             </a>
           ))}
+
+          {/* NGO Website */}
+          <a
+            href={ngoWebsite.url}
+            className="ngo-link"
+            onClick={closeMenu}
+            aria-label="Visit One Day One Hope"
+          >
+            <span>{ngoWebsite.name}</span>
+
+            <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+          </a>
         </nav>
+
+        {/* Header Actions */}
         <div className="flex gap-3 items-center">
+          {/* Theme Toggle */}
           <button
+            type="button"
             className="round"
             aria-label={dark ? "Use day mode" : "Use night mode"}
-            onClick={() => {
-              toggle(!dark);
-              document.documentElement.classList.toggle("dark", !dark);
-              try {
-                localStorage.theme = dark ? "light" : "dark";
-              } catch {}
-            }}
+            onClick={handleThemeToggle}
           >
             {dark ? <Sun /> : <Moon />}
           </button>
-          {/* <a
-            href={resume}
-            download="Sanjid_Sabab_Mahi_Resume.pdf"
-            className="btn compact"
-          >
-            Résumé <Download size={16} />
-          </a> */}
+
+          {/* Resume */}
           <button
             type="button"
             className="btn compact"
             onClick={() => {
-              set(false);
+              closeMenu();
               onOpenResume();
             }}
           >
             Résumé
             <FileText size={16} />
           </button>
+
+          {/* Mobile Menu */}
           <button
+            type="button"
             className="lg:hidden"
-            aria-label="Menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            onClick={() => set(!open)}
+            aria-controls="main-navigation"
+            onClick={() => setOpen((prev) => !prev)}
           >
             {open ? <X /> : <Menu />}
           </button>
