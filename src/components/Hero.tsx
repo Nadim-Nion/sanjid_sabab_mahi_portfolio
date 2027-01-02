@@ -40,14 +40,14 @@ export const Hero = ({ onOpenResume }: THeroProps) => (
             <ArrowDownRight size={19} />
           </a>
 
-          <button
+          {/* <button
             type="button"
             className="btn outlineBtn"
             onClick={onOpenResume}
           >
             View résumé
             <ArrowUpRight size={18} />
-          </button>
+          </button> */}
         </motion.div>
       </motion.div>
 
