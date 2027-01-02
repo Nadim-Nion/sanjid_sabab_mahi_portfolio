@@ -9,10 +9,13 @@ import olympiad from "../assets/olympiad.webp";
 export { default as resume } from "../assets/Sanjid_Sabab_Mahi_Resume.pdf";
 export const menu = [
   "Home",
-  "Honors",
+  "Story",
   "Education",
   "Leadership",
+  "Impact",
+  "Honors",
   "Certificates",
+  "Contact",
 ];
 
 export const ngoWebsite = {
@@ -92,7 +95,7 @@ export const organization = {
 export const organizationData = {
   name: "One Day One Hope",
   role: "Community Organizer",
-  website: "YOUR_NGO_WEBSITE_URL",
+  website: "https://one-day-one-hope-370592.netlify.app/",
 
   description: [
     "Through One Day One Hope, I organize community initiatives supporting street children’s education, charity distribution, stray dog vaccination, and environmental restoration in Cox’s Bazar.",

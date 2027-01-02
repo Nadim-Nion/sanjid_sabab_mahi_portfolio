@@ -4,7 +4,7 @@ export const Leadership = () => (
   <section id="Leadership" className="wrap blockspace split">
     {/* Left column */}
     <div>
-      <div className="label">03 / Beyond the classroom</div>
+      <div className="label">04 / Beyond the classroom</div>
       <h2>Leadership & Community Service</h2>
     </div>
 

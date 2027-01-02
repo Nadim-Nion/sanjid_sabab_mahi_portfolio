@@ -1,82 +1,31 @@
-# Sanjid Sabab Mahi
+# Sanjid Sabab Mahi — Editorial Portfolio
 
-A single-page academic portfolio showcasing Sanjid’s competition results, education, and leadership experience. Visitors can preview certificates and download the original files or a PDF résumé.
+A long-form academic, leadership and community-service portfolio. Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, GSAP and React PDF.
 
 ## Features
+- Chapter-based storytelling, academic timeline, honors, leadership and five NGO initiative chapters.
+- Original portrait, certificates and résumé; certificate preview and lazy-loaded PDF viewer.
+- Times New Roman typography, forest-green theme, persistent day/night toggle.
+- Responsive layouts, scroll progress, scroll reveals, parallax, cursor highlight, footer marquee and back-to-top navigation.
+- Reduced-motion support and keyboard-accessible native dialogs.
 
-- Responsive navigation connects Home, Honors, Education, Leadership, and Certificates.
-- Honors highlights three achievements. Certificates shows the full collection.
-- Each certificate opens in a dialog with a page preview and a download button. Press Escape to close it.
-- Light and dark modes remember the visitor’s choice in `localStorage`.
-
-## Technologies
-
-| Area | Tools |
-| --- | --- |
-| Interface | React 19 and TypeScript |
-| Styling | Tailwind CSS 4, Lucide React icons, Manrope and Space Grotesk fonts |
-| Animation | Framer Motion and GSAP |
-| Development and builds | Node.js 24, pnpm 11 and Vite 7 |
-
-## Install and run locally
-
-Install **Node.js 24** and **pnpm 11**. Clone or extract the project, then open a terminal in the folder containing `package.json`. The site requires no external services, API keys, or environment variables.
-
-Check that the version numbers start with `24` and `11`, respectively.
-
-```sh
-node --version
-pnpm --version
-```
-
-Install the versions pinned in `pnpm-lock.yaml` and start the development server.
+## Installation
+Use Node.js 24 and pnpm 11 (the original project specifies pnpm 11.25.0).
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
-```
-
-Open the local URL printed by Vite. Press Ctrl+C to stop the server.
-
-## Update the portfolio
-
-| Content | Where to edit |
-| --- | --- |
-| Education | Edit `schools` in [src/data/index.ts](src/data/index.ts). Keep each row in the order year, institution, qualification, GPA, subjects. |
-| Honors | Reorder `records` in the same file. The first three entries appear in Honors. |
-| Leadership | Edit [src/components/Leadership.tsx](src/components/Leadership.tsx). |
-| Résumé | Replace `src/assets/Sanjid_Sabab_Mahi_Resume.pdf` using the same filename and capitalization. |
-
-### Add a certificate
-
-1. Save a page preview and the original PDF in `src/assets/`. Replacing a PDF also requires updating its preview image separately.
-2. Import both files in `src/data/index.ts`. Copy an existing object in `records` and update its `title`, `award`, `date`, and `description`.
-3. Set `image` to the preview import and `file` to the PDF import. For a WebP-only certificate, use the same WebP import for both fields.
-4. Open the certificate and download it to verify that the preview and original match.
-
-## Build and deploy
-
-```sh
 pnpm build
 pnpm preview
 ```
 
-The build runs TypeScript checks and generates the static site in `dist/`. Open the preview URL printed by Vite to review that build. Rebuild after source changes to refresh the preview.
+Deploy the `dist` directory to Netlify using `pnpm build` as the build command.
 
-For a Git-connected static host, use Node.js 24 and pnpm 11 with these settings.
-
-| Setting | Value |
-| --- | --- |
-| Install command | `pnpm install --frozen-lockfile` |
-| Build command | `pnpm build` |
-| Publish directory | `dist` |
-
-For manual deployment, upload the contents of `dist/` with `index.html` at the site root. Check the résumé and certificate downloads on the published site.
+## Structure
+`src/components` contains UI features, `src/data` contains existing profile data, `src/assets` contains original images and PDFs, and `src/style.css` contains the theme and responsive rules. `public` contains the logo.
 
 ## Contributing
+Create a feature branch, keep content factual, use arrow-function components, reuse existing design tokens, test keyboard navigation and reduced motion, and run `pnpm build` before opening a pull request.
 
-1. Fork the repository if needed, then create a branch with `git switch -c feature/short-description`.
-2. Keep changes focused. Use arrow function components in `src/components/` and keep shared portfolio data in `src/data/index.ts`.
-3. Run `pnpm build` and `pnpm preview`. Check mobile and desktop navigation, both themes after a reload, certificate previews, and downloads.
-4. Commit your changes and push the branch. Exclude `node_modules/`, `dist/`, and `.env`.
-5. Open a pull request describing what changed and how you tested it. Include mobile and desktop screenshots for visual changes.
+## Content and verification notes
+The green palette is provisional; the NGO stylesheet was not available for exact matching. The uploaded project does not contain NGO activity photos, so initiative chapters use decorative vector illustrations rather than invented documentary images. The original Space Olympiad record has a name spelling and award discrepancy with the Astrophysics Olympiad record; verify these before publication. The original résumé and certificates are retained; review them for private information before publishing. Dependency installation and browser testing are required locally.

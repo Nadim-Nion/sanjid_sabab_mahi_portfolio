@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { records, type RecordItem } from "../data";
 export const Honors = ({ show }: { show: (r: RecordItem) => void }) => (
   <section id="Honors" className="wrap blockspace">
-    <div className="label">01 / Recognition</div>
+    <div className="label">06 / Recognition</div>
     <h2>Honors & awards</h2>
     {records.slice(0, 3).map((r) => (
       <article key={r.title} className="row">

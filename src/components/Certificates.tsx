@@ -3,7 +3,7 @@ import { records, type RecordItem } from "../data";
 export const Certificates = ({ show }: { show: (r: RecordItem) => void }) => (
   <section id="Certificates" className="soft">
     <div className="wrap blockspace">
-      <div className="label">04 / Documents</div>
+      <div className="label">07 / Documents</div>
       <h2>Certificates</h2>
       <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
         {records.map((r) => (

@@ -1,4 +1,5 @@
 import { ArrowUpRight, FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { ScrollProgress } from "./Effects";
 
 import { useEffect, useState } from "react";
 import { menu, ngoWebsite } from "../data";
@@ -63,7 +64,7 @@ export const Header = ({ onOpenResume }: THeaderProps) => {
     >
       <div className="wrap flex items-center justify-between">
         {/* Brand */}
-        <a
+        {/* <a
           href="#Home"
           className="brand flex items-center gap-2"
           onClick={closeMenu}
@@ -75,6 +76,24 @@ export const Header = ({ onOpenResume }: THeaderProps) => {
             alt=""
           />
           S. Mahi
+        </a> */}
+        <a
+          href="https://one-day-one-hope-370592.netlify.app/"
+          className="brand group flex items-center gap-2 cursor-pointer"
+          aria-label="Visit One Day One Hope website"
+          title="Visit One Day One Hope"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}logo.svg`}
+            width={40}
+            height={40}
+            alt="One Day One Hope Logo"
+            className="shrink-0 object-contain transition-transform duration-300 group-hover:scale-110"
+          />
+
+          <span className="transition-opacity duration-300 group-hover:opacity-75">
+            One Day One Hope
+          </span>
         </a>
 
         {/* Navigation */}
@@ -120,7 +139,7 @@ export const Header = ({ onOpenResume }: THeaderProps) => {
           </button>
 
           {/* Resume */}
-          <button
+          {/* <button
             type="button"
             className="btn compact"
             onClick={() => {
@@ -130,7 +149,7 @@ export const Header = ({ onOpenResume }: THeaderProps) => {
           >
             Résumé
             <FileText size={16} />
-          </button>
+          </button> */}
 
           {/* Mobile Menu */}
           <button
@@ -145,6 +164,7 @@ export const Header = ({ onOpenResume }: THeaderProps) => {
           </button>
         </div>
       </div>
+      <ScrollProgress />
     </header>
   );
 };

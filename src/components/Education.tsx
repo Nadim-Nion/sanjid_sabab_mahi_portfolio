@@ -4,7 +4,7 @@ export const Education = () => (
   <section id="Education" className="soft">
     <div className="wrap blockspace split">
       <div>
-        <div className="label">02 / Academic background</div>
+        <div className="label">03 / Academic journey</div>
         <h2>Education</h2>
       </div>
       <div>

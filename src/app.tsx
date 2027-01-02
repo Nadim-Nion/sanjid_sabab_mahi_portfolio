@@ -10,6 +10,10 @@ import { Education } from "./components/Education";
 import { Leadership } from "./components/Leadership";
 import { Certificates } from "./components/Certificates";
 import { Preview } from "./components/Preview";
+import { Story, Vision } from "./components/Story";
+import { SocialImpact } from "./components/SocialImpact";
+import { Closing } from "./components/Closing";
+import { Effects } from "./components/Effects";
 import { Footer } from "./components/Footer";
 
 // Load PDF viewer only when needed
@@ -34,16 +38,19 @@ export const App = () => {
       <main>
         <Hero onOpenResume={openResume} />
 
+        <Story />
+        <Vision />
+        <Education />
+        <Leadership />
+        <SocialImpact />
         <Honors show={show} />
 
-        <Education />
-
-        <Leadership />
-
         <Certificates show={show} />
+        <Closing onOpenResume={openResume} />
       </main>
 
       <Footer />
+      <Effects />
 
       {/* Certificate Preview */}
       {item && (
